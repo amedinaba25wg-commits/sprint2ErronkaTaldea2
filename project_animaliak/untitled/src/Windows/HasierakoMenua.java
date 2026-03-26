@@ -1,5 +1,7 @@
 package Windows;
 
+import Objektuak.Erabiltzaileak.Erabiltzailea;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -7,7 +9,6 @@ public class HasierakoMenua extends JFrame {
 
     public HasierakoMenua() {
 
-        //
         setTitle("ZubiriAnimaliak");
         setSize(400, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -15,43 +16,63 @@ public class HasierakoMenua extends JFrame {
         setLayout(new BorderLayout());
 
         // Goiburua
-        JLabel titulo = new JLabel("ZubiriAnimaliak", SwingConstants.CENTER);
-        titulo.setFont(new Font("Arial", Font.BOLD, 24));
-        titulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
-        add(titulo, BorderLayout.NORTH);
+        JLabel titulua = new JLabel("ZubiriAnimaliak", SwingConstants.CENTER);
+        titulua.setFont(new Font("Arial", Font.BOLD, 24));
+        titulua.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        add(titulua, BorderLayout.NORTH);
 
-        // erdialdeko panela
-        JPanel panelCentro = new JPanel();
-        panelCentro.setLayout(new BoxLayout(panelCentro, BoxLayout.Y_AXIS));
+        // Erdikoa
+        JPanel erdialdekoPanela = new JPanel();
+        erdialdekoPanela.setLayout(new BoxLayout(erdialdekoPanela, BoxLayout.Y_AXIS));
 
         // irudia
         ImageIcon iconoOriginal = new ImageIcon(getClass().getResource("/Windows/logoa.png"));
-        ImageIcon icono = new ImageIcon(iconoOriginal.getImage().getScaledInstance(320, 200, java.awt.Image.SCALE_SMOOTH));
+        ImageIcon icono = new ImageIcon(
+                iconoOriginal.getImage().getScaledInstance(320, 200, java.awt.Image.SCALE_SMOOTH)
+        );
         JLabel imagen = new JLabel(icono);
         imagen.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        panelCentro.add(imagen);
-        panelCentro.add(Box.createRigidArea(new Dimension(0, 20)));
+        erdialdekoPanela.add(imagen);
+        erdialdekoPanela.add(Box.createRigidArea(new Dimension(0, 20)));
 
         // Botones
-        JButton btnLogin = new JButton("Iniciar sesión");
-        JButton btnRegistro = new JButton("Registrarse");
-        JButton btnInvitado = new JButton("Entrar como invitado");
+        JButton loginBotoia = new JButton("Saioa hasi");
+        JButton erregistratuBotoia = new JButton("erregistratu");
+        JButton gonbidatuBotoia = new JButton("Gonbidatua bezala sartu");
 
-        btnLogin.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnRegistro.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnInvitado.setAlignmentX(Component.CENTER_ALIGNMENT);
+        loginBotoia.setAlignmentX(Component.CENTER_ALIGNMENT);
+        erregistratuBotoia.setAlignmentX(Component.CENTER_ALIGNMENT);
+        gonbidatuBotoia.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        panelCentro.add(btnLogin);
-        panelCentro.add(Box.createRigidArea(new Dimension(0, 10)));
-        panelCentro.add(btnRegistro);
-        panelCentro.add(Box.createRigidArea(new Dimension(0, 10)));
-        panelCentro.add(btnInvitado);
+        erdialdekoPanela.add(loginBotoia);
+        erdialdekoPanela.add(Box.createRigidArea(new Dimension(0, 10)));
+        erdialdekoPanela.add(erregistratuBotoia);
+        erdialdekoPanela.add(Box.createRigidArea(new Dimension(0, 10)));
+        erdialdekoPanela.add(gonbidatuBotoia);
 
-        add(panelCentro, BorderLayout.CENTER);
-    }
+        add(erdialdekoPanela, BorderLayout.CENTER);
 
-    public static void main(String[] args) {
-        new HasierakoMenua().setVisible(true);
+        // Loginarekin konexioak
+        loginBotoia.addActionListener(e -> {
+            new SaioaHasiMenua();
+            dispose();
+        });
+        erregistratuBotoia.addActionListener(e -> {
+            JOptionPane.showMessageDialog(this, "Erregistratzeko botoia oraindik erakitzen daude");
+        });
+
+        gonbidatuBotoia.addActionListener(e -> {
+
+            Erabiltzailea gonbidatua = new Erabiltzailea(
+                    0,
+                    "Gonbidatua",
+                    null,
+                    "user"
+            );
+
+            new UserMenua(gonbidatua).setVisible(true);
+            dispose();
+        });
     }
 }

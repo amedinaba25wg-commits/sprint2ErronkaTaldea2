@@ -27,7 +27,4 @@ public class AdminMenuaIkusi extends JFrame {
         //Orrialdeak
 
     }
-    public static void main(String[] args) {
-
-    }
 }

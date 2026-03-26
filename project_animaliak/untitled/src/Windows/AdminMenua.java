@@ -1,38 +1,36 @@
 package Windows;
-import Datuak.ErabiltzaileZerrenda;
+
+import Objektuak.Erabiltzaileak.Erabiltzailea;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class AdminMenua extends JFrame{
-    private ErabiltzaileZerrenda zerrenda;
+public class AdminMenua extends JFrame {
 
-    AdminMenua() {
+    private Erabiltzailea erabiltzailea;
+
+    public AdminMenua(Erabiltzailea erabiltzailea) {
+
         super("Administrariaren menua");
-        this.zerrenda = zerrenda;
+        this.erabiltzailea = erabiltzailea;
         setLayout(new BorderLayout());
-        setSize(new Dimension(300, 300));
+        setSize(300, 300);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        //Goiko partea
-        JPanel goikoPanela = new JPanel();
-        goikoPanela.setLayout(new BorderLayout());
-        JButton sahioaItxi = new JButton("Saioa Itxi");
-        JPanel sahioItxiPanel = new JPanel();
-        sahioItxiPanel.setLayout(new BoxLayout(sahioItxiPanel, BoxLayout.X_AXIS));
-        sahioItxiPanel.add(sahioaItxi);
-
-        JLabel admin = new JLabel("Administratzailea");
-        goikoPanela.add(admin, BorderLayout.WEST);
-        goikoPanela.add(sahioItxiPanel, BorderLayout.EAST);
+        // Goikoa
+        JPanel goikoPanela = new JPanel(new BorderLayout());
+        JLabel adminLabel = new JLabel(
+                "Administratzailea: " + erabiltzailea.getUsername()
+        );
+        JButton logout = new JButton("Saioa itxi");
+        goikoPanela.add(adminLabel, BorderLayout.WEST);
+        goikoPanela.add(logout, BorderLayout.EAST);
         add(goikoPanela, BorderLayout.NORTH);
-        //Goiko partea bukatuta
 
-        //Administratzailearen aukerak
-        JPanel erdikoZatia = new JPanel();
-        erdikoZatia.setLayout(new GridLayout(4, 1));
+        // Erdialdeko botoiak
+        JPanel erdikoZatia = new JPanel(new GridLayout(4, 1));
         JButton ikusiBotoia = new JButton("Erabiltzaileak ikusi");
-        erdikoZatia.setPreferredSize(new Dimension(200, 200));
-        erdikoZatia.setMaximumSize(new Dimension(200, 200));
         JButton gehituBotoia = new JButton("Erabiltzailea gehitu");
         JButton ezabatuBotoia = new JButton("Erabiltzailea ezabatu");
         JButton rolakEditatu = new JButton("Erabiltzaileen rolak editatu");
@@ -41,19 +39,14 @@ public class AdminMenua extends JFrame{
         erdikoZatia.add(ezabatuBotoia);
         erdikoZatia.add(rolakEditatu);
 
-        JPanel erdian = new JPanel();
-        erdian.setLayout(new BoxLayout(erdian, BoxLayout.X_AXIS));
-        erdian.add(erdikoZatia);
-        add(erdian, BorderLayout.CENTER);
+        add(erdikoZatia, BorderLayout.CENTER);
+
+        // LogOut egiteko
+        logout.addActionListener(e -> {
+            dispose();
+            new SaioaHasiMenua();
+        });
 
         setVisible(true);
-
-
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
-
-    public static void main(String[] args) {
-        AdminMenua adminMenua = new AdminMenua();
-    }
-
 }

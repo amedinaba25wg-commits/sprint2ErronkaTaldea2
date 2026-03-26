@@ -4,8 +4,15 @@ public class Erabiltzailea {
     private int id_erabiltzailea;
     private String username;
     private String password_hash;
-    private String email;
-    private int aktiboa;
+    private String mota;
+
+    public Erabiltzailea(int id_erabiltzailea, String username, String password_hash, String mota) {
+        this.id_erabiltzailea = id_erabiltzailea;
+        this.username = username;
+        this.password_hash = password_hash;
+        this.mota = mota;
+    }
+
     Erabiltzailea(int id_erabiltzailea) {
         this.id_erabiltzailea = id_erabiltzailea;
     }
@@ -33,7 +40,6 @@ public class Erabiltzailea {
     }
 
     //getter-ak
-
     public int getId_erabiltzailea() {
         return id_erabiltzailea;
     }
@@ -46,17 +52,11 @@ public class Erabiltzailea {
         return password_hash;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public int getAktiboa() {
-        return aktiboa;
+    public String getMota() {
+        return mota;
     }
 
     //setter-ak
-
-
     public void setId_erabiltzailea(int id_erabiltzailea) {
         this.id_erabiltzailea = id_erabiltzailea;
     }
@@ -69,11 +69,7 @@ public class Erabiltzailea {
         this.password_hash = password_hash;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setAktiboa(int aktiboa) {
-        this.aktiboa = aktiboa;
+    public void setMota(String mota) {
+        this.mota = mota;
     }
 }
